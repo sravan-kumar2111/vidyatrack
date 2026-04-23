@@ -1,0 +1,66 @@
+// // const jwt = require("jsonwebtoken");
+
+// // module.exports = (req, res, next) => {
+// //   const token = req.headers.authorization?.split(" ")[1];
+
+// //   const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+// //   req.user = decoded;
+
+// //   next();
+// // };
+
+// const jwt = require("jsonwebtoken");
+
+// exports.verifyToken = (req, res, next) => {
+//   try {
+//     const authHeader = req.headers.authorization;
+
+//     if (!authHeader) {
+//       return res.status(401).json({
+//         message: "No token provided"
+//       });
+//     }
+
+//     const token = authHeader.split(" ")[1];
+
+//     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+//     req.user = decoded;
+
+//     next();
+//   } catch (error) {
+//     console.error("JWT ERROR:", error.message);
+
+//     return res.status(401).json({
+//       message: "Invalid token",
+//       error: error.message
+//     });
+//   }
+// };
+
+
+
+
+const jwt = require("jsonwebtoken");
+
+exports.verifyToken = (req, res, next) => {
+  try {
+    const authHeader = req.headers["authorization"];
+
+    if (!authHeader) {
+      return res.status(401).json({ message: "No token provided" });
+    }
+
+    const token = authHeader.split(" ")[1]; // Bearer TOKEN
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    req.user = decoded; // 🔥 VERY IMPORTANT
+
+    next();
+
+  } catch (error) {
+    return res.status(401).json({ message: "Invalid token" });
+  }
+};
